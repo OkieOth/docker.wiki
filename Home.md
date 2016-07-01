@@ -4,6 +4,8 @@ Before the experiment I did all development stuff on a Mint Linux based notebook
 
 Beside native installations I also currently use Vagrant in combination with VirtualBox for some integration tests.
 
-Purpose of the experiment is to proove the possibility of changing the development process to a complete dockerized environment.    
+Purpose of the experiment is to proove the possibility of changing the development process to a complete dockerized environment.
+
+* [Set up a clean environment](001_setup_environment)
  
 
