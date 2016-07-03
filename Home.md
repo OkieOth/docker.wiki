@@ -7,5 +7,6 @@ Beside native installations I also currently use Vagrant in combination with Vir
 Purpose of the experiment is to proove the possibility of changing the development process to a complete dockerized environment.
 
 * [Set up a clean environment](001_setup_environment)
+* [Got my own Maven nexus repository](002_setup_nexus)
  
 
