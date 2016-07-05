@@ -38,7 +38,14 @@ chmod u+x ~/prog/docker/nexus/startNexus.sh
 ###startNexus.sh
 ```
 #!/bin/bash
-docker run -d -p 8081:8081 --name nexus -v ~/prog/dockerData/nexus:/sonatype -work sonatype/nexus
+
+if docker ps -a | grep nexus > /dev/null; then
+    # if a local nexus container already exists then start it 
+    docker start nexus
+else
+    # ... otherwise create it
+    docker run -d -p 8081:8081 --name nexus -v ~/prog/dockerData/nexus:/sonatype-work sonatype/nexus
+fi
 ```
 After the container is started you can access it in your browser with the following url
 
