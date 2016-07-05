@@ -21,33 +21,25 @@ The image is well documented and has a option to move your container persistent 
 I can't remember the endless command line parameters of docker and I want also easy reproduce the needed actions, so I need to write some start scripts.
 
 ```
-# create a folder for persistent data
-mkdir -p ~/prog/dockerData/nexus
-# change to needed user - from image documentation
-sudo chown -R 200 ~/prog/dockerData/nexus
-mkdir -p ~/prog/docker/nexus
-touch ~/prog/docker/nexus/startNexus.sh
-chmod u+x ~/prog/docker/nexus/startNexus.sh
+mkdir -p ~/prog/docker/nexus/bin
+touch ~/prog/docker/nexus/bin/startNexus.sh
+touch ~/prog/docker/nexus/bin/stopNexus.sh
+chmod u+x ~/prog/docker/nexus/bin/*.sh
 
 # content of script see below
 
 # start a container from Nexus image - with first start the docker image is loaded from Docker Hub
-~/prog/docker/nexus/startNexus.sh
+~/prog/docker/nexus/bin/startNexus.sh
 ```
 
-###startNexus.sh
-```
-#!/bin/bash
-
-if docker ps -a | grep nexus > /dev/null; then
-    # if a local nexus container already exists then start it 
-    docker start nexus
-else
-    # ... otherwise create it
-    docker run -d -p 8081:8081 --name nexus -v ~/prog/dockerData/nexus:/sonatype-work sonatype/nexus
-fi
-```
 After the container is started you can access it in your browser with the following url
 
 `http://localhost:8081`
 
+[Example code](https://github.com/OkieOth/docker/tree/master/nexus)
+
+###Summary
+* All in all easy to install. 
+* The use of start and stop scripts seems me more useful than the run of simple docker commands.
+* The official standard image from Docker Hub has all you need for development or test environments
+* I didn't change the admin password :-/
