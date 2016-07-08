@@ -36,6 +36,55 @@ After the container is started you can access it in your browser with the follow
 
 `http://localhost:8081`
 
+###Ralated changes in projects
+After I got my own nexus at home I switch in my gradle build files to the maven plugin. It allows me to use the normal local maven repository (~/.m2), my docker nexus and for all third party stuff maven central.
+
+```
+// content of new build.gradle
+/*
+ * the following attributes need to be declared in $HOME/.gradle/gradle.properties
+    mavenReleaseRepo=http://localhost:8081/content/repositories/releases
+    mavenSnapshotRepo=http://localhost:8081/content/repositories/snapshots
+    mavenUser=admin
+    mavenUserPwd=admin123
+    mavenBaseRepo=http://localhost:8081/content/groups/public
+ **/
+
+uploadArchives {
+    repositories{
+        mavenDeployer {
+            repository(url: "${mavenReleaseRepo}") {
+                    authentication(userName: "${mavenUser}", password: "${mavenUserPwd}")
+            }        
+            snapshotRepository(url: "${mavenSnapshotRepo}") {
+                    authentication(userName: "${mavenUser}", password: "${mavenUserPwd}")
+            }        
+            pom.version = "${project.version}"
+            pom.artifactId = "${project.name}"
+            pom.groupId = "${project.group}"        
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        url "${mavenBaseRepo}"
+    }
+    mavenCentral()
+}
+```
+
+Related to the switch to gradle maven plugin I need to modify my workflow. To make a artifact snapshot available to other projects I can use the local maven repository in ~/.m2
+
+```gradle install```
+
+To publish a release to nexus I use
+
+```gradle upload```
+
+The maven plugin choose the target repostitory automatic. If there is 'SNAPSHOT' substring in the project version the defined snapshot repository is used.
+
 [Example code](https://github.com/OkieOth/docker/tree/master/nexus)
 
 ###Summary
@@ -43,3 +92,4 @@ After the container is started you can access it in your browser with the follow
 * The use of start and stop scripts seems me more useful than the run of simple docker commands.
 * The official standard image from Docker Hub has all you need for development or test environments
 * I didn't change the admin password :-/
+* It's good to have a nexus to simulate more professional workflows
