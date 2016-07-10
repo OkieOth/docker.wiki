@@ -8,5 +8,6 @@ Purpose of the experiment is to proove the possibility of changing the developme
 
 * [Set up a clean environment](001_setup_environment)
 * [Get my own Maven nexus repository](002_setup_nexus)
+* [Bring on postgresql](003_postgresql)
  
 
